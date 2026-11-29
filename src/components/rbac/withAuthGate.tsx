@@ -54,9 +54,10 @@ export function withAuthGate<P extends object>(
         }
 
         const redirectPath = redirectTo || `/${orgSlug || "dashboard"}`;
-        setTimeout(() => {
+        const timer = setTimeout(() => {
           router.push(redirectPath);
         }, 1000);
+        return () => clearTimeout(timer);
       }
     }, [status, isAuthorized, router, orgSlug]);
 
@@ -116,9 +117,10 @@ export function withAllPermissions<P extends object>(
 
         const redirectPath =
           options?.redirectTo || `/${orgSlug || "dashboard"}`;
-        setTimeout(() => {
+        const timer = setTimeout(() => {
           router.push(redirectPath);
         }, 1000);
+        return () => clearTimeout(timer);
       }
     }, [status, hasAllPerms, router, orgSlug]);
 
@@ -178,9 +180,10 @@ export function withAnyPermission<P extends object>(
 
         const redirectPath =
           options?.redirectTo || `/${orgSlug || "dashboard"}`;
-        setTimeout(() => {
+        const timer = setTimeout(() => {
           router.push(redirectPath);
         }, 1000);
+        return () => clearTimeout(timer);
       }
     }, [status, hasAnyPerm, router, orgSlug]);
 
