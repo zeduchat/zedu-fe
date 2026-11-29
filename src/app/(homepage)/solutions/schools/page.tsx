@@ -1,4 +1,5 @@
 import { SolutionResources } from "~/app/(homepage)/_components/ui/SolutionResources";
+import { LmsCompanionSection } from "~/app/(homepage)/_components/ui/LmsCompanionSection";
 import type { Metadata } from "next";
 import { siteUrl } from "~/lib/env-urls";
 import Image from "next/image";
@@ -434,6 +435,7 @@ const SchoolsSolutionsPage = () => {
         </div>
       </section>
 
+      <LmsCompanionSection audience="schools" />
       <SolutionResources audience="schools" />
 
       <DynamicFooter
