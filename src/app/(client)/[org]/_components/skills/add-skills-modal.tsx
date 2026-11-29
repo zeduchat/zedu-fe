@@ -80,8 +80,13 @@ export default function AddSkillDialog({ openChange, setOpenChange }: any) {
             Add a Skill to <span className="italic">‘Juno’</span>
           </DialogTitle>
           <DialogClose asChild>
-            <button className="p-1 rounded hover:bg-gray-100">
-              <X className="w-5 h-5" />
+            <button
+              type="button"
+              aria-label="Close"
+              title="Close"
+              className="p-1 rounded hover:bg-gray-100"
+            >
+              <X aria-hidden="true" className="w-5 h-5" />
             </button>
           </DialogClose>
         </DialogHeader>
@@ -104,7 +109,11 @@ export default function AddSkillDialog({ openChange, setOpenChange }: any) {
           <div className="flex-1 flex flex-col">
             {/* SEARCH + SORT */}
             <div className="flex items-center justify-between border-b p-4">
-              <Input placeholder="Find a Skill" className="w-72" />
+              <Input
+                placeholder="Find a Skill"
+                aria-label="Find a skill"
+                className="w-72"
+              />
               <Button
                 variant="outline"
                 className="flex items-center gap-1 text-sm"
@@ -136,6 +145,8 @@ export default function AddSkillDialog({ openChange, setOpenChange }: any) {
                       </div>
                     </div>
                     <button
+                      type="button"
+                      aria-pressed={isSelected}
                       onClick={() => toggleSkill(skill)}
                       className="text-purple-600 text-sm font-medium"
                     >
